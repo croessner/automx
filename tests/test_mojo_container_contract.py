@@ -22,6 +22,7 @@ def test_mojo_entrypoint_forwards_arguments_and_exit_status_to_python_cli() -> N
 
 def test_mojo_image_has_separate_build_and_hardened_runtime_stages() -> None:
     dockerfile = (ROOT / "Dockerfile-mojo").read_text(encoding="utf-8")
+    assert "ARG PYTHON_IMAGE=python:3.14.11-slim-trixie" in dockerfile
     runtime = dockerfile.split(" AS runtime", maxsplit=1)[1]
 
     assert "ARG MOJO_VERSION=1.0.0" in dockerfile

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.12
 
-ARG PYTHON_IMAGE=python:3.14.7-slim-trixie
+ARG PYTHON_IMAGE=python:3.14.11-slim-trixie
 ARG PYTHON_BASE_DIGEST=unresolved
 
 FROM ${PYTHON_IMAGE} AS builder

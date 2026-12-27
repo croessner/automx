@@ -72,7 +72,7 @@ package to be made private again.
 ## Base-image refresh
 
 The container workflow checks the latest stable release every day. It hashes
-the exact upstream manifest for `python:3.14.7-slim-trixie` and compares that
+the exact upstream manifest for `python:3.14.11-slim-trixie` and compares that
 value with the `io.automx.base.python.digest` label on both published images.
 Only stale or missing images are rebuilt from the immutable release tag. The
 exact release aliases are refreshed and an additional

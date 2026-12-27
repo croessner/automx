@@ -115,14 +115,14 @@ def test_base_digest_hashes_the_exact_upstream_manifest(tmp_path: Path) -> None:
     docker.chmod(0o755)
     env = os.environ | {
         "PATH": f"{bin_dir}:{os.environ['PATH']}",
-        "PYTHON_IMAGE": "python:3.14.7-slim-trixie",
+        "PYTHON_IMAGE": "python:3.14.11-slim-trixie",
     }
 
     completed = _run(str(ROOT / "scripts/container-base-digest.sh"), env=env)
 
     assert completed.returncode == 0, completed.stderr
     assert _outputs(completed.stdout) == {
-        "python_image": "python:3.14.7-slim-trixie",
+        "python_image": "python:3.14.11-slim-trixie",
         "python_digest": f"sha256:{hashlib.sha256(manifest.encode()).hexdigest()}",
     }
 

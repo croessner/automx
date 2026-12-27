@@ -1,9 +1,9 @@
 # Container security and software bill of materials
 
 The release container is built from
-`python:3.14.7-slim-trixie`. The base image resolved to digest
-`sha256:ce40764625a4ff50df3548277632e7f96c4e77fe75fa848aae9885476e7df5a4`
-during the 2026-08-24 verification run.
+`python:3.14.11-slim-trixie`. The base image resolved to digest
+`sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0`
+when the multi-platform manifest was checked on 2026-12-27.
 
 The runtime image:
 

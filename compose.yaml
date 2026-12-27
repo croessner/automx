@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        PYTHON_IMAGE: python:3.14.7-slim-trixie
+        PYTHON_IMAGE: python:3.14.11-slim-trixie
         VERSION: 3.0.0-beta.5
     image: automx:3.0.0-beta.5
     restart: unless-stopped

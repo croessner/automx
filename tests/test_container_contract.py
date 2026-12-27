@@ -16,7 +16,7 @@ def test_runtime_image_is_non_root_and_contains_no_build_toolchain() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     runtime = dockerfile.split(" AS runtime", maxsplit=1)[1]
 
-    assert "python:3.14.7-slim-trixie" in dockerfile
+    assert "python:3.14.11-slim-trixie" in dockerfile
     assert "USER automx" in runtime
     assert "HEALTHCHECK" in runtime
     assert "pip install" not in runtime
