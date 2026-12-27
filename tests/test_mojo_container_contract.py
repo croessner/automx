@@ -25,7 +25,7 @@ def test_mojo_image_has_separate_build_and_hardened_runtime_stages() -> None:
     assert "ARG PYTHON_IMAGE=python:3.14.11-slim-trixie" in dockerfile
     runtime = dockerfile.split(" AS runtime", maxsplit=1)[1]
 
-    assert "ARG MOJO_VERSION=1.0.0" in dockerfile
+    assert "ARG MOJO_VERSION=1.3.0" in dockerfile
     assert " AS python-builder" in dockerfile
     assert " AS mojo-builder" in dockerfile
     assert '"mojo==${MOJO_VERSION}"' in dockerfile
@@ -40,6 +40,7 @@ def test_mojo_image_has_separate_build_and_hardened_runtime_stages() -> None:
         in runtime
     )
     assert "libKGENCompilerRTShared.so" in runtime
+    assert "libLLVMSupport.so" in runtime
     assert "libMSupportGlobals.so" in runtime
     assert "libAsyncRTRuntimeGlobals.so" in runtime
     assert "USER automx:automx" in runtime
