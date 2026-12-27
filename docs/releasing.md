@@ -33,7 +33,7 @@ It requires Docker, Actionlint, Syft, Trivy, and the `package` Python extra.
 2. Update version-specific protocol and operator documentation.
 3. Merge the reviewed release state into `main` and run `make release-guardrails`.
 4. Create and push an annotated SemVer tag that exactly matches the project
-   version, for example `v3.0.0-beta.5`.
+   version, for example `v3.0.0-beta.6`.
 
 The tag starts `.github/workflows/release.yml`. The workflow repeats the Python
 gates, validates tag/version parity, builds sdist and wheel artifacts, calls the
@@ -72,7 +72,7 @@ package to be made private again.
 ## Base-image refresh
 
 The container workflow checks the latest stable release every day. It hashes
-the exact upstream manifest for `python:3.14.7-slim-trixie` and compares that
+the exact upstream manifest for `python:3.14.11-slim-trixie` and compares that
 value with the `io.automx.base.python.digest` label on both published images.
 Only stale or missing images are rebuilt from the immutable release tag. The
 exact release aliases are refreshed and an additional

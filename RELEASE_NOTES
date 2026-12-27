@@ -1,4 +1,4 @@
-automx 3.0.0-beta.5
+automx 3.0.0-beta.6
 ====================
 
 This release is a ground-up modernization of the established automx service.
@@ -43,6 +43,12 @@ XML error handling, and privacy-preserving logging; OpenAPI retains one operatio
 Allow both spellings through case-sensitive reverse-proxy path filters. Other
 capitalization variants are not registered. Existing configuration and PACC DNS
 digests are unchanged by this compatibility addition.
+
+Beta 6 updates both container bases to CPython 3.14.11. The Linux AMD64
+entrypoint now uses Mojo 1.3.0 and its LLVM support library. It retains the
+x86-64-v3 CPU baseline and delegates to the same Python service. Configuration,
+protocols and DNS records are unchanged. Select the exact prerelease image tag
+to use these updates.
 
 The IETF specifications used by several features are Internet-Drafts. Their
 exact pinned versions are listed in `docs/protocols/status.md`.

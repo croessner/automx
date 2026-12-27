@@ -16,7 +16,7 @@ def test_runtime_image_is_non_root_and_contains_no_build_toolchain() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     runtime = dockerfile.split(" AS runtime", maxsplit=1)[1]
 
-    assert "python:3.14.7-slim-trixie" in dockerfile
+    assert "python:3.14.11-slim-trixie" in dockerfile
     assert "USER automx" in runtime
     assert "HEALTHCHECK" in runtime
     assert "pip install" not in runtime
@@ -44,7 +44,7 @@ def test_e2e_stack_and_probe_cover_every_public_protocol_family() -> None:
     compose = (ROOT / "contrib/e2e/compose.yaml").read_text(encoding="utf-8")
 
     assert "id -u" in runner
-    assert 'automx 3.0.0-beta.5' in runner
+    assert 'automx 3.0.0-beta.6' in runner
     assert "read-only filesystem" in runner
     for contract in (
         "probe",

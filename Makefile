@@ -3,7 +3,7 @@ VENV := .venv
 BIN := $(VENV)/bin
 
 VERSION ?= $(shell $(PYTHON) scripts/project-version.py)
-PYTHON_IMAGE ?= python:3.14.7-slim-trixie
+PYTHON_IMAGE ?= python:3.14.11-slim-trixie
 PYTHON_BASE_DIGEST ?= unresolved
 REVISION ?= $(shell git rev-parse HEAD 2>/dev/null || printf unknown)
 BUILD_REASON ?= local

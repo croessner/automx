@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python_image="${PYTHON_IMAGE:-python:3.14.7-slim-trixie}"
+python_image="${PYTHON_IMAGE:-python:3.14.11-slim-trixie}"
 
 hash_cmd() {
   if command -v sha256sum >/dev/null 2>&1; then
